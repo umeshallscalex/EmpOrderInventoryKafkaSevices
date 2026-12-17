@@ -1,0 +1,23 @@
+CREATE OR REPLACE PROCEDURE update_student(
+    p_student_id INT,
+    p_department_id INT,
+    p_student_name VARCHAR(255)
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    UPDATE student
+    SET
+        department_id = p_department_id,
+        student_name = p_student_name
+    WHERE student_id = p_student_id;
+
+    -- Optional: Raise a notice if no matching student_id was found
+    IF NOT FOUND THEN
+        RAISE NOTICE 'No student found with student_id %', p_student_id;
+    END IF;
+END;
+$$;
+
+
+call update_student(111, 104, 'Umesh');

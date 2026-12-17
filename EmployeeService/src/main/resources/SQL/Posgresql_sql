@@ -1,0 +1,26 @@
+CREATE OR REPLACE PROCEDURE public.update_student(
+    p_student_id      INT,
+    p_department_id   INT,
+    p_student_name    VARCHAR(255),
+    p_department_name VARCHAR(255) DEFAULT 'General'
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- 1. Insert into department if department_id does not exist
+    INSERT INTO public.department (department_id, department_name)
+    VALUES (p_department_id, p_department_name)
+    ON CONFLICT (department_id) DO NOTHING;
+
+    -- 2. Update the student table
+    UPDATE public.student
+    SET
+        department_id = p_department_id,
+        student_name  = p_student_name
+    WHERE student_id = p_student_id;
+
+    IF NOT FOUND THEN
+        RAISE NOTICE 'No student found with student_id %', p_student_id;
+    END IF;
+END;
+$$;

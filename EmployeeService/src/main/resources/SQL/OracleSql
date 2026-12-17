@@ -1,0 +1,32 @@
+CREATE OR REPLACE PROCEDURE update_student(
+    p_student_id    IN student.student_id%TYPE,
+    p_department_id IN student.department_id%TYPE,
+    p_student_name  IN student.student_name%TYPE
+)
+IS
+BEGIN
+    UPDATE student
+    SET
+        department_id = p_department_id,
+        student_name  = p_student_name
+    WHERE student_id = p_student_id;
+
+    -- Optional: Print a message if no matching student_id was found
+    IF SQL%NOTFOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No student found with student_id ' || p_student_id);
+    END IF;
+END update_student;
+/
+
+
+-- Option 1: Using EXEC (in SQL Developer / SQL*Plus)
+SET SERVEROUTPUT ON;
+EXEC update_student(101, 104, 'Umesh');
+COMMIT;
+
+-- Option 2: Using a PL/SQL block
+BEGIN
+    update_student(101, 104, 'Umesh');
+    COMMIT;
+END;
+/

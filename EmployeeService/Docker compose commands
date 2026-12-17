@@ -1,0 +1,29 @@
+
+#build code using docker compose
+docker compose build
+
+#run code using docker compose
+docker compose up -d
+
+# stop code using docker compose
+docker compose down
+
+# rebuild code using docker compose
+docker compose up -d --build
+
+#run specific service using docker compose
+docker compose up -d <service_name>
+
+#to check logs of a specific service
+docker compose logs -f <service_name>
+
+#to push the image to docker hub
+docker login
+docker tag <image_name> <dockerhub_username>/<image_name>:<tag>
+docker push <dockerhub_username>/<image_name>:<tag>
+
+#to push docker image from docker compose
+docker compose push
+
+#to pull docker image from docker compose
+docker compose pull

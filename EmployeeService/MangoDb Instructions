@@ -1,0 +1,49 @@
+step 1: Once mongoDB container is up and running from step1 to make sure DB env health up and running,
+add data as below in Docker compose file
+  employee-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: employee-service-app
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/employee_service
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/employee_service
+
+
+ Step 2: Pulling image and creating mongoDB container before step 1
+mongodb:
+    image: mongo:8.0
+    container_name: employee-service-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  mongodb_data:
+
+  Step 3 : add below property in application.properties
+  spring.data.mongodb.uri=${MONGODB_URI:mongodb://localhost:27017/employee_service}
+
+
+
+ Data verification from mongoDB container:
+  Step 4: To verify the data in mongoDB container, you can use the following command to access the mongo shell:
+  docker exec -it employee-service-mongodb mongosh
+
+  Step 5: Once you are in the mongo shell, you can switch to the employee_service database and check the collections and documents:
+  use employee_service
+  show collections
+  db.collection_name.find().pretty()

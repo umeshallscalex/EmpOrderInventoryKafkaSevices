@@ -1,0 +1,35 @@
+CREATE OR REPLACE PROCEDURE update_student(
+    p_student_id      IN student.student_id%TYPE,
+    p_department_id   IN student.department_id%TYPE,
+    p_student_name    IN student.student_name%TYPE,
+    p_department_name IN department.department_name%TYPE DEFAULT 'General'
+)
+IS
+    v_dept_count NUMBER;
+BEGIN
+    -- 1. Check if the department_id exists in the department table
+    SELECT COUNT(*)
+    INTO v_dept_count
+    FROM department
+    WHERE department_id = p_department_id;
+
+    -- 2. If not found, insert the new department first
+    IF v_dept_count = 0 THEN
+        INSERT INTO department (department_id, department_name)
+        VALUES (p_department_id, p_department_name);
+
+        DBMS_OUTPUT.PUT_LINE('Inserted new department_id: ' || p_department_id);
+    END IF;
+
+    -- 3. Update the student table
+    UPDATE student
+    SET
+        department_id = p_department_id,
+        student_name  = p_student_name
+    WHERE student_id = p_student_id;
+
+    IF SQL%NOTFOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No student found with student_id: ' || p_student_id);
+    END IF;
+END update_student;
+/
