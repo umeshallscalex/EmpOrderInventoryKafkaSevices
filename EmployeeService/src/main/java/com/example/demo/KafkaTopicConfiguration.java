@@ -12,8 +12,8 @@ public class KafkaTopicConfiguration {
     @Bean
     NewTopic employeeTopic(@Value("${app.kafka.employee-topic}") String topicName) {
         return TopicBuilder.name(topicName)
-                .partitions(1)
-                .replicas(1)
+                .partitions(2)
+                .replicas(2)
                 .build();
     }
 }

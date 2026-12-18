@@ -28,7 +28,7 @@ services:
 
   employee-service:
     build:
-      context: .
+      context: ./EmployeeService
       dockerfile: Dockerfile
     container_name: employee-service-app
     depends_on:
