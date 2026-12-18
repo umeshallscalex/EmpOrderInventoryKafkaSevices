@@ -16,7 +16,7 @@ public class OrderConsumer {
     @KafkaListener(topics = "${app.kafka.order-topic}", groupId = "${spring.kafka.consumer.group-id}")
     public void consume(String message) throws JsonProcessingException {
         OrderEvent order = objectMapper.readValue(message, OrderEvent.class);
-        logger.info("Inventory received order {}: product={}, quantity={}",
-                order.orderId(), order.productId(), order.quantity());
+        logger.info("Inventory received order {}: product={}, quantity={}, status={}",
+                order.orderId(), order.productId(), order.quantity(), order.status());
     }
 }

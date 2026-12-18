@@ -29,7 +29,8 @@ public class OrderPublisher {
                 UUID.randomUUID().toString(),
                 request.productId(),
                 request.quantity(),
-                Instant.now().toString());
+                Instant.now().toString(),
+                OrderStatus.PENDING);
         try {
             String message = objectMapper.writeValueAsString(event);
             return kafkaTemplate.send(topic, event.orderId(), message)

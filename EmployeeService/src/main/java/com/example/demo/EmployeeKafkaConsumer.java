@@ -32,8 +32,8 @@ public class EmployeeKafkaConsumer {
             groupId = "${spring.kafka.consumer.group-id}")
     public void consumeOrder(String message) throws JsonProcessingException {
         OrderEvent order = objectMapper.readValue(message, OrderEvent.class);
-        logger.info("Employee service received order {}: product={}, quantity={}",
-                order.orderId(), order.productId(), order.quantity());
+        logger.info("Employee service received order {}: product={}, quantity={}, status={}",
+                order.orderId(), order.productId(), order.quantity(), order.status());
     }
 
 }
